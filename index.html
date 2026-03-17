@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechZone Electronics Online Store</title>
+    <style>
+        /* Basic CSS styling for better appearance */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f4f7fa;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .container {
+            max-width: 1200px;
+            width: 100%;
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            padding: 30px;
+        }
+
+        /* Header */
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #2c3e50;
+            padding-bottom: 15px;
+        }
+
+        header h1 {
+            color: #2c3e50;
+            font-size: 2.2rem;
+            letter-spacing: 1px;
+        }
+
+        header p {
+            color: #7f8c8d;
+            font-style: italic;
+        }
+
+        /* Navigation */
+        nav {
+            background-color: #34495e;
+            border-radius: 40px;
+            padding: 12px 20px;
+            margin-bottom: 30px;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            padding: 5px 12px;
+            border-radius: 20px;
+            transition: background 0.3s;
+        }
+
+        nav ul li a:hover {
+            background-color: #2c3e50;
+        }
+
+        /* Section headings */
+        h2 {
+            color: #2c3e50;
+            margin: 30px 0 20px 0;
+            border-left: 6px solid #e67e22;
+            padding-left: 15px;
+        }
+
+        /* Table styling */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: white;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        th, td {
+            border: 1px solid #bdc3c7;
+            padding: 12px 15px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #e67e22;
+            color: white;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        td {
+            background-color: #fff;
+        }
+
+        tr:nth-child(even) td {
+            background-color: #f9f9f9;
+        }
+
+        /* Form styling */
+        .order-form {
+            background-color: #ecf0f1;
+            padding: 25px;
+            border-radius: 16px;
+            margin: 20px 0 30px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .form-group label {
+            width: 160px;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .form-group input, 
+        .form-group select, 
+        .form-group textarea {
+            flex: 1;
+            min-width: 250px;
+            padding: 10px 12px;
+            border: 1px solid #bdc3c7;
+            border-radius: 30px;
+            font-size: 1rem;
+            outline: none;
+            transition: 0.2s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: #e67e22;
+            box-shadow: 0 0 0 3px rgba(230,126,34,0.2);
+        }
+
+        .radio-group {
+            flex: 1;
+            display: flex;
+            gap: 25px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .radio-group label {
+            width: auto;
+            font-weight: normal;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .radio-group input[type="radio"] {
+            min-width: auto;
+            width: auto;
+            margin-right: 3px;
+        }
+
+        button[type="submit"] {
+            background-color: #e67e22;
+            color: white;
+            border: none;
+            padding: 14px 35px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            border-radius: 40px;
+            cursor: pointer;
+            display: block;
+            margin: 10px 0 0 auto;
+            transition: background 0.3s, transform 0.2s;
+            box-shadow: 0 4px 8px rgba(230,126,34,0.3);
+        }
+
+        button[type="submit"]:hover {
+            background-color: #c95e0e;
+            transform: scale(1.02);
+        }
+
+        /* Footer */
+        footer {
+            background-color: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 18px;
+            border-radius: 40px;
+            margin-top: 40px;
+            font-size: 1rem;
+        }
+
+        footer a {
+            color: #f39c12;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* Responsive tweaks */
+        @media (max-width: 700px) {
+            .form-group {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .form-group label {
+                width: 100%;
+                margin-bottom: 5px;
+            }
+            .radio-group {
+                justify-content: flex-start;
+            }
+            nav ul {
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <h1>TechZone Electronics</h1>
+            <p>Your one-stop shop for the latest gadgets</p>
+        </header>
+
+        <!-- Navigation -->
+        <nav>
+            <ul>
+                <li><a href="#">Home</a></li>
+                <li><a href="#">Products</a></li>
+                <li><a href="#">Order Form</a></li>
+                <li><a href="#">Contact Us</a></li>
+            </ul>
+        </nav>
+
+        <!-- Products Table Section -->
+        <h2>📋 Available Products</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Product ID</th>
+                    <th>Product Name</th>
+                    <th>Category</th>
+                    <th>Price (Ksh)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>P001</td>
+                    <td>Laptop</td>
+                    <td>Computers</td>
+                    <td>65,000</td>
+                </tr>
+                <tr>
+                    <td>P002</td>
+                    <td>Smartphone</td>
+                    <td>Mobile Devices</td>
+                    <td>32,000</td>
+                </tr>
+                <tr>
+                    <td>P003</td>
+                    <td>Wireless Mouse</td>
+                    <td>Accessories</td>
+                    <td>1,500</td>
+                </tr>
+                <tr>
+                    <td>P004</td>
+                    <td>External Hard Drive</td>
+                    <td>Storage</td>
+                    <td>8,000</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- Customer Order Form -->
+        <h2>🛒 Customer Order Form</h2>
+        <div class="order-form">
+            <form action="#" method="post">
+                <!-- Customer Name -->
+                <div class="form-group">
+                    <label for="name">Full Name *</label>
+                    <input type="text" id="name" name="customer_name" placeholder="e.g., John Mwangi" required>
+                </div>
+
+                <!-- Email Address -->
+                <div class="form-group">
+                    <label for="email">Email Address *</label>
+                    <input type="email" id="email" name="email" placeholder="john@example.com" required>
+                </div>
+
+                <!-- Product dropdown -->
+                <div class="form-group">
+                    <label for="product">Select Product *</label>
+                    <select id="product" name="product" required>
+                        <option value="" disabled selected>-- choose a product --</option>
+                        <option value="Laptop">Laptop (Ksh 65,000)</option>
+                        <option value="Smartphone">Smartphone (Ksh 32,000)</option>
+                        <option value="Wireless Mouse">Wireless Mouse (Ksh 1,500)</option>
+                        <option value="External Hard Drive">External Hard Drive (Ksh 8,000)</option>
+                    </select>
+                </div>
+
+                <!-- Quantity -->
+                <div class="form-group">
+                    <label for="quantity">Quantity *</label>
+                    <input type="number" id="quantity" name="quantity" min="1" value="1" required>
+                </div>
+
+                <!-- Delivery Address (textarea) -->
+                <div class="form-group">
+                    <label for="address">Delivery Address *</label>
+                    <textarea id="address" name="address" rows="3" placeholder="Street, city, landmark..." required></textarea>
+                </div>
+
+                <!-- Payment Method (radio) -->
+                <div class="form-group">
+                    <label>Payment Method *</label>
+                    <div class="radio-group">
+                        <label><input type="radio" name="payment" value="M-Pesa" checked> M-Pesa</label>
+                        <label><input type="radio" name="payment" value="Card"> Card</label>
+                        <label><input type="radio" name="payment" value="Cash on Delivery"> Cash on Delivery</label>
+                    </div>
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit">📦 Place Order</button>
+            </form>
+        </div>
+
+        <!-- Footer -->
+        <footer>
+            <p>📧 Contact us: <a href="mailto:info@techzone.co.ke">info@techzone.co.ke</a></p>
+            <p>© 2025 TechZone Electronics. All rights reserved.</p>
+        </footer>
+    </div>
+</body>
+</html>
